@@ -1,162 +1,214 @@
-# 🎫 HelpDesk Pro — IT Ticketing System
+# HelpDesk Pro – IT Helpdesk Ticketing System
 
-A production-ready, full-stack IT Helpdesk Ticketing System built with **React**, **Node.js/Express**, and **PostgreSQL**.
+A full-stack IT Helpdesk Ticketing System designed to manage IT support requests, assign technicians, track ticket progress, and maintain communication between support teams and end users.
 
----
+Built using React, Node.js, Express.js, and PostgreSQL.
 
-## ✨ Features
+## Project Overview
 
-| Feature | Details |
-|---------|---------|
-| 🔐 Auth | JWT login/register, bcrypt password hashing |
-| 👥 Roles | Admin · Technician · End User with route protection |
-| 🎫 Tickets | Create, view, filter, search, paginate |
-| 🔄 Workflow | Status: Open → In Progress → Resolved → Closed |
-| 💬 Comments | Threaded responses + internal staff notes |
-| 📋 Audit log | Full status-change history per ticket |
-| 📊 Dashboard | Role-specific stats, priority & category charts |
-| 🔔 Email | Nodemailer notifications (mock mode for local dev) |
-| 👤 User Mgmt | Admin can change roles, activate/deactivate accounts |
+HelpDesk Pro provides a centralized platform for managing IT support operations through a role-based ticketing workflow.
 
----
+The application supports three user roles:
 
-## 🛠 Tech Stack
+- **Administrator:** Manages users, roles, and helpdesk operations.
+- **Technician:** Handles assigned tickets, updates statuses, and communicates with users.
+- **End User:** Creates support tickets, tracks progress, and submits responses.
 
-- **Frontend**: React 18, React Router v6, Axios, CSS Modules
-- **Backend**: Node.js, Express.js, express-validator
-- **Database**: PostgreSQL 15 (pg pool)
-- **Auth**: JWT (jsonwebtoken) + bcryptjs
-- **Email**: Nodemailer (mock-safe)
+## Features
 
----
+- User registration and JWT-based authentication.
+- Password hashing using bcryptjs.
+- Role-based access control.
+- Ticket creation and management.
+- Ticket assignment to technicians.
+- Ticket priority and category management.
+- Ticket status tracking.
+- Public comments and internal staff notes.
+- Status-change audit history.
+- Role-specific dashboards.
+- Administrative user management.
+- Email notification service with development mock mode.
 
-## 📁 Project Structure
+## Technology Stack
 
-```
-helpdesk/
-├── client/                  # React frontend
+**Frontend**
+- React 18
+- React Router
+- Axios
+- CSS
+
+**Backend**
+- Node.js
+- Express.js
+- JWT Authentication
+- bcryptjs
+- express-validator
+
+**Database**
+- PostgreSQL
+- pg (Node.js PostgreSQL client)
+
+**Development Tools**
+- Git and GitHub
+- npm
+- Nodemon
+
+## Project Structure
+
+```text
+helpdesk-ticketing-system/
+│
+├── client/
 │   └── src/
-│       ├── components/      # Badge, Pagination, ProtectedRoute, Layout, Sidebar, Topbar
-│       ├── context/         # AuthContext (JWT state)
-│       ├── pages/           # Login, Register, Dashboard, Tickets, TicketDetail, CreateTicket, Users
-│       ├── services/        # Axios API layer
-│       └── utils/           # Formatters, constants
-├── server/                  # Express backend
-│   ├── config/              # DB pool
-│   ├── controllers/         # auth, ticket, comment, user, dashboard
-│   ├── middleware/          # auth (JWT protect/authorize), validate, errorHandler
-│   ├── routes/              # auth, tickets, comments, users, dashboard, categories
-│   └── services/            # emailService
+│       ├── components/
+│       ├── context/
+│       ├── pages/
+│       ├── services/
+│       └── utils/
+│
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── routes/
+│   └── services/
+│
 ├── docs/
-│   ├── schema.sql           # Full PostgreSQL schema + seed data
-│   └── api.md               # API endpoint reference
+│   ├── schema.sql
+│   └── api.md
+│
 ├── .env.example
+├── .gitignore
+├── package.json
 └── README.md
 ```
 
----
-
-## 🚀 Quick Start
+## Installation and Setup
 
 ### Prerequisites
-- Node.js >= 18
-- PostgreSQL >= 14
-- npm
 
-### 1 — Clone & Install
+Install the following:
+
+- Node.js 18 or later
+- PostgreSQL 14 or later
+- npm
+- Git
+
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOU/helpdesk-ticketing-system.git
+git clone https://github.com/c-herbart/helpdesk-ticketing-system.git
+
 cd helpdesk-ticketing-system
+```
+
+### 2. Install Dependencies
+
+```bash
 npm run install:all
 ```
 
-### 2 — Configure Environment
+### 3. Configure Environment Variables
 
-```bash
-cp .env.example .env
-# Edit .env — set DB_PASSWORD and JWT_SECRET at minimum
+Create a `.env` file in the project root using `.env.example` as your template.
+
+Configure your PostgreSQL credentials and JWT secret.
+
+For local development, keep:
+
+```env
+EMAIL_MOCK=true
 ```
 
-### 3 — Create & Seed Database
+This enables simulated email notifications in the backend terminal without requiring SMTP configuration.
+
+Never commit your actual `.env` file or expose database credentials and JWT secrets.
+
+### 4. Create the Database
+
+Open PostgreSQL and create the database:
+
+```sql
+CREATE DATABASE helpdesk_db;
+```
+
+Exit PostgreSQL and run the database schema from the project root:
 
 ```bash
-psql -U postgres -c "CREATE DATABASE helpdesk_db;"
 psql -U postgres -d helpdesk_db -f docs/schema.sql
 ```
 
-### 4 — Run (both servers)
+The schema creates the required tables, relationships, indexes, triggers, categories, and placeholder seed accounts.
+
+**Important:** The example seed-account password hashes are placeholders. Register accounts through the application or configure valid bcrypt password hashes before attempting to use seeded accounts.
+
+### 5. Start the Application
+
+From the project root:
 
 ```bash
 npm run dev
 ```
 
-| Service  | URL |
-|----------|-----|
+This starts the backend and frontend development servers.
+
+### 6. Access the Application
+
+| Service | Address |
+|---|---|
 | Frontend | http://localhost:3000 |
-| API      | http://localhost:5000/api |
+| Backend API | http://localhost:5000/api |
 
----
+## Ticket Workflow
 
-## 🔑 Demo Accounts
+Tickets follow these statuses:
 
-After seeding, generate real bcrypt passwords by running:
+1. Open
+2. In Progress
+3. Resolved
+4. Closed
 
-```bash
-cd server
-node -e "const b=require('bcryptjs'); console.log(b.hashSync('Admin@123',10))"
-```
+Technicians can work on assigned tickets, communicate through public comments, add internal notes, and update ticket statuses according to their permissions.
 
-Then update the seed hashes in `docs/schema.sql`, or simply register via the UI.
+## Security and Access Control
 
-| Role       | Email                | Password  |
-|------------|----------------------|-----------|
-| Admin      | admin@helpdesk.com   | Admin@123 |
-| Technician | tech@helpdesk.com    | Tech@123  |
-| User       | user@helpdesk.com    | User@123  |
+The application implements:
 
----
+- JWT-based authentication.
+- Password hashing.
+- Role-based authorization.
+- Protected frontend routes.
+- Backend authorization middleware.
+- Ticket ownership and visibility restrictions.
+- Separation of internal notes and public comments.
+- Database foreign-key relationships.
 
-## 📡 API Overview
+## Testing and Verification
 
-See [docs/api.md](docs/api.md) for full reference.
+The following application workflows have been manually tested:
 
-```
-POST   /api/auth/register
-POST   /api/auth/login
-GET    /api/auth/me
+- Administrator login and user management.
+- Technician login and ticket handling.
+- End-user registration and login.
+- Ticket creation and ownership.
+- Ticket visibility restrictions.
+- Public comments and internal notes.
+- Ticket assignment.
+- Ticket status updates.
+- Database persistence and relationships.
 
-GET    /api/tickets          (filter: status, priority, category, search, page)
-POST   /api/tickets
-GET    /api/tickets/:id
-PUT    /api/tickets/:id
-PUT    /api/tickets/:id/status
-PUT    /api/tickets/:id/assign
-DELETE /api/tickets/:id
+Testing was performed using PostgreSQL and the local development environment.
 
-GET    /api/tickets/:id/comments
-POST   /api/tickets/:id/comments
+## Future Improvements
 
-GET    /api/users
-PUT    /api/users/:id
-DELETE /api/users/:id
+- Automated application testing.
+- File attachments for support tickets.
+- Real-time notifications.
+- SLA tracking and reporting.
+- Advanced dashboard analytics.
+- Two-factor authentication.
+- Production email integration.
 
-GET    /api/dashboard
-GET    /api/categories
-```
+## License
 
----
-
-## 🔮 Future Improvements
-
-- [ ] WebSocket real-time updates
-- [ ] File attachment uploads
-- [ ] SLA tracking & breach alerts
-- [ ] Slack / Teams integration
-- [ ] 2FA authentication
-
----
-
-## 📄 License
-
-MIT
+This project is licensed under the MIT License.
